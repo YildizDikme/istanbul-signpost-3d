@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1f1ee" />
+    <title>İstanbul Studio | Creative Developer &amp; 3D WebGL Portfolyo</title>
+    <meta
+      name="description"
+      content="İstanbul sokak direği, Three.js, GLSL shader ve 3D fizik sahneleriyle kurulmuş etkileşimli creative developer portfolyosu."
+    />
+    <link rel="canonical" href="https://istanbulstudio.design/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="İstanbul Studio | Creative Developer &amp; 3D WebGL Portfolyo" />
+    <meta
+      property="og:description"
+      content="İstanbul sokak direği, Three.js, GLSL shader ve 3D fizik sahneleriyle kurulmuş etkileşimli creative developer portfolyosu."
+    />
+    <meta property="og:url" content="https://istanbulstudio.design/" />
+    <meta property="og:image" content="https://istanbulstudio.design/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="İstanbul Studio | Creative Developer &amp; 3D WebGL Portfolyo" />
+    <meta
+      name="twitter:description"
+      content="İstanbul sokak direği, Three.js, GLSL shader ve 3D fizik sahneleriyle kurulmuş etkileşimli creative developer portfolyosu."
+    />
+    <meta name="twitter:image" content="https://istanbulstudio.design/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "İstanbul Studio",
+        "jobTitle": "Creative Developer",
+        "url": "https://istanbulstudio.design/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Beyoğlu",
+          "addressRegion": "İstanbul",
+          "addressCountry": "TR"
+        }
+      }
+    </script>
+  </head>
+  <body class="is-home">
+    <a class="skip-link" href="#main-content">İçeriğe geç (Skip)</a>
+
+    <!-- Deterministik scramble yükleme ekranı (yalnızca ilk girişte, ~550 ms; Three.js'i beklemez) -->
+    <div id="loader" aria-hidden="true"><span id="loader-text">İSTANBUL STUDIO</span></div>
+    <script>
+      (function () {
+        var root = document.getElementById('loader');
+        var el = document.getElementById('loader-text');
+        if (!root || !el) return;
+        var skip =
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          location.search.indexOf('from=404') > -1;
+        if (skip) {
+          root.classList.add('done');
+          root.hidden = true;
+          return;
+        }
+        var word = 'İSTANBUL STUDIO';
+        var chars = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789';
+        var start = performance.now();
+        var dur = 480;
+        function step(now) {
+          var p = Math.min(1, (now - start) / dur);
+          var n = Math.floor(p * word.length);
+          var out = '';
+          for (var i = 0; i < word.length; i++) {
+            out += i < n || word[i] === ' ' ? word[i] : chars[(Math.random() * chars.length) | 0];
+          }
+          el.textContent = out;
+          if (p < 1) requestAnimationFrame(step);
+          else {
+            el.textContent = word;
+            setTimeout(function () {
+              root.classList.add('done');
+              setTimeout(function () { root.hidden = true; }, 300);
+            }, 60);
+          }
+        }
+        requestAnimationFrame(step);
+      })();
+    </script>
+
+    <!-- Three.js 3D Sokak Direği tuvali -->
+    <canvas id="webgl" aria-label="Kaydırarak veya sürükleyerek döndürebileceğiniz 3D İstanbul sokak direği. Tabelalara tıklayarak sayfalara geçebilirsiniz."></canvas>
+
+    <!-- Üst bar: yalın dört-köşe Swiss kromu (kutusuz minimal tipografi menüsü) -->
+    <header class="ui ui-top">
+      <div class="top-left">
+        <a id="back" class="back-btn" href="/" aria-label="Ana sayfaya dön" hidden inert>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </a>
+        <div class="brand">
+          <p class="eyebrow" id="role">CREATIVE DEVELOPER</p>
+          <div id="brand-title-wrap">
+            <h1 id="name">İSTANBUL STUDIO</h1>
+          </div>
+        </div>
+      </div>
+
+      <nav id="nav" aria-label="Ana menü">
+        <a href="/" data-section="home" class="active" aria-current="page"><span class="nav-roll"><span>DİREK</span><span aria-hidden="true">DİREK</span></span></a>
+        <a href="/projects/" data-section="projects"><span class="nav-roll"><span>PROJELER</span><span aria-hidden="true">PROJELER</span></span></a>
+        <a href="/about/" data-section="about"><span class="nav-roll"><span>HAKKIMDA</span><span aria-hidden="true">HAKKIMDA</span></span></a>
+        <a href="/contact/" data-section="contact"><span class="nav-roll"><span>İLETİŞİM</span><span aria-hidden="true">İLETİŞİM</span></span></a>
+      </nav>
+    </header>
+
+    <!-- Aynada görünen aktif proje etiketi -->
+    <aside class="ui project-label" id="project-label" aria-live="polite">
+      <span class="label" id="project-index">PROJE 01 / 05</span>
+      <span class="project-title" id="project-title">İSTİKLAL</span>
+      <span class="project-sub" id="project-sub">Taksim ve Tünel hattı</span>
+    </aside>
+
+    <!-- Ana içerik alanı: Ana sahnede editöryel özet + hızlı çalışma dizini; iç sayfalarda tam sayfa içeriği -->
+    <main id="main-content" tabindex="-1"></main>
+
+    <!-- Alt etkileşim bandı & koordinat satırı (yalnızca ana sahne) -->
+    <div class="ui hint" id="hint">KAYDIR VEYA SÜRÜKLE · TABELAYA TIKLA</div>
+
+    <footer class="ui ui-bottom" aria-label="Stüdyo koordinat bilgileri">
+      <div class="info" id="info">
+        <div class="col"><span class="label">KONUM / BASE</span><span class="val">BEYOĞLU, İSTANBUL</span></div>
+        <div class="col"><span class="label">ODAK / FOCUS</span><span class="val">WEBGL · 3D FİZİK · HAREKET</span></div>
+        <div class="col"><span class="label">ARŞİV / INDEX</span><span class="val">PORTFOLYO 2026</span></div>
+      </div>
+      <div class="angle" id="angle" aria-hidden="true">000°</div>
+    </footer>
+
+    <!-- Sayfa geçişi: karartma + iki katmanlı kavisli İstanbul perdesi -->
+    <div id="dim" aria-hidden="true"></div>
+    <svg id="curtain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path data-layer="a" d="" />
+      <path data-layer="b" d="" />
+    </svg>
+
+    <!-- Yalnızca 3D tabelalar ve fizik nesneleri için kompakt etiket takipçisi (yerel imleç her zaman görünür) -->
+    <div id="cursor" aria-hidden="true"><span></span></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

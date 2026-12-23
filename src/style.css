@@ -1,0 +1,631 @@
+:root {
+  --bg: #f1f1ee;
+  --ink: #111111;
+  --muted: #585854;
+  --accent: #1433bd;
+  --signal: #f6dc35;
+  --enamel: #0d225c;
+  --back-bg: #111111;
+  --back-fg: #ffffff;
+  --line: rgba(17, 17, 17, 0.14);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(18px, 2.4vw, 34px);
+  --f-display: 'Archivo', 'Inter', system-ui, sans-serif;
+  --f-sign: 'Anton', 'Archivo', sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body.is-home {
+  height: 100svh;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.is-page {
+  height: auto;
+  overflow-y: auto;
+  touch-action: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+::selection {
+  background: var(--signal);
+  color: #111111;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────── Skip Link ───────── */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 12px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--signal);
+  color: #111111;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  left: 16px;
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+/* ───────── Home 3D Pole Canvas ───────── */
+#webgl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  outline: none;
+  z-index: 1;
+}
+
+#webgl.dragging {
+  cursor: grabbing;
+}
+
+#webgl.is-hovering {
+  cursor: pointer;
+}
+
+body.is-page #webgl {
+  display: none;
+}
+
+/* ───────── Deterministic Fast Scramble Loader ───────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #0d0e11;
+  color: #f6dc35;
+  font-family: var(--f-display);
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  transition: opacity 0.36s ease, visibility 0.36s ease;
+}
+
+#loader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ───────── Minimalist Four-Corner Swiss Chrome (NO boxy navbar!) ───────── */
+.ui {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.ui-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: max(18px, env(safe-area-inset-top)) var(--pad) 0;
+  pointer-events: none;
+}
+
+body.is-page .ui-top {
+  padding-bottom: 24px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 92%, transparent) 45%, transparent 100%);
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+#name,
+.brand-link {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.brand-link {
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .brand-link:hover {
+    transform: translateX(3px);
+  }
+}
+
+.brand-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Minimal circular back icon button (only visible on inner pages) */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s var(--ease-out);
+}
+
+.back-btn[hidden] {
+  display: none !important;
+}
+
+@media (hover: hover) {
+  .back-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateX(-3px);
+  }
+}
+
+.back-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Ultra-clean vertical text nav — ZERO boxes, ZERO borders, pure letter-roll + tiny active dot */
+#nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  pointer-events: auto;
+}
+
+#nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+#nav a::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 9px);
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 0.38s var(--ease-out);
+}
+
+#nav a.active,
+#nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+#nav a.active::before,
+#nav a[aria-current='page']::before {
+  transform: scale(1);
+}
+
+.nav-roll {
+  display: inline-grid;
+  overflow: clip;
+  line-height: 1.2;
+}
+
+.nav-roll > span {
+  grid-area: 1 / 1;
+  transition: translate 0.42s var(--ease-out);
+}
+
+.nav-roll > span + span {
+  translate: 0 110%;
+}
+
+@media (hover: hover) {
+  #nav a:hover {
+    color: var(--ink);
+  }
+  #nav a:hover .nav-roll > span:first-child {
+    translate: 0 -110%;
+  }
+  #nav a:hover .nav-roll > span + span {
+    translate: 0 0;
+  }
+}
+
+#nav a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  color: var(--ink);
+}
+
+/* ───────── Home Floating Project Label, Hint & Bottom Swiss Grid ───────── */
+body.is-page .ui-bottom,
+body.is-page .hint,
+body.is-page .project-label {
+  display: none;
+}
+
+.project-label {
+  right: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-label .label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.project-title {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.project-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hint {
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #545450;
+  white-space: nowrap;
+  padding: 4px 10px;
+  background: rgba(241, 241, 238, 0.78);
+  transition: opacity 0.6s ease;
+}
+
+.hint.hidden {
+  opacity: 0;
+}
+
+.ui-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 16px var(--pad) max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, #f1f1ee 55%, rgba(241, 241, 238, 0));
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  gap: 20px;
+  flex: 1;
+}
+
+.info .col {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.38;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.info .label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.angle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ───────── Shared Minimal Tactile Controls (for 3D physics stages) ───────── */
+.enamel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s var(--ease-out);
+}
+
+.enamel-btn--yellow {
+  background: var(--signal);
+  color: #111111;
+  border-color: var(--signal);
+}
+
+.enamel-btn--light-outline {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.enamel-btn--cobalt {
+  background: #1435b8;
+  color: #ffffff;
+  border-color: #1435b8;
+}
+
+.enamel-btn--cobalt-outline {
+  background: rgba(20, 53, 184, 0.04);
+  color: #1435b8;
+  border-color: rgba(20, 53, 184, 0.45);
+}
+
+@media (hover: hover) {
+  .enamel-btn:hover {
+    transform: translateY(-2px);
+  }
+  .enamel-btn--yellow:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #111111;
+  }
+  .enamel-btn--light-outline:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #111111;
+  }
+  .enamel-btn--cobalt:hover {
+    background: #0b2278;
+    border-color: #0b2278;
+  }
+  .enamel-btn--cobalt-outline:hover {
+    background: #1435b8;
+    color: #ffffff;
+    border-color: #1435b8;
+  }
+}
+
+.enamel-btn:active {
+  transform: scale(0.97);
+}
+
+.enamel-btn:focus-visible {
+  outline: 2.5px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.enamel-btn--cobalt:focus-visible,
+.enamel-btn--cobalt-outline:focus-visible {
+  outline-color: #1435b8;
+}
+
+/* ───────── Curved Two-Layer Istanbul Transition Curtain ───────── */
+#dim {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: #0b0b0c;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#curtain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ───────── Compact 3D Sign / Physics Badge Follower (native cursor kept) ───────── */
+#cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.2s ease;
+}
+
+#cursor.is-visible.is-active {
+  opacity: 1;
+}
+
+#cursor span {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #111111;
+  color: var(--signal);
+  font-family: var(--f-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* ───────── Mobile Home ───────── */
+@media (max-width: 720px) {
+  .ui-top {
+    padding: max(14px, env(safe-area-inset-top)) 16px 0;
+  }
+  .eyebrow {
+    font-size: 9.5px;
+  }
+  #name,
+  .brand-link {
+    font-size: 19px;
+  }
+  #nav a {
+    min-height: 28px;
+    font-size: 11px;
+  }
+  .project-label {
+    top: auto;
+    bottom: 104px;
+    transform: none;
+  }
+  .hint {
+    bottom: 74px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+  .ui-bottom {
+    padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, #f1f1ee 76%, rgba(241, 241, 238, 0));
+  }
+  .info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .info .col:nth-child(2) {
+    display: none;
+  }
+}
+
+/* ───────── Reduced Motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #loader {
+    display: none !important;
+  }
+  .nav-roll > span + span {
+    display: none;
+  }
+  .nav-roll > span {
+    translate: none !important;
+  }
+  #nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .enamel-btn:hover,
+  .back-btn:hover,
+  .brand-link:hover {
+    transform: none !important;
+  }
+}
